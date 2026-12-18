@@ -1,15 +1,15 @@
-# RegalCinema Booking Service
+# 🎟️ RegalCinema Booking Service
 
-Seat reservation, temporary seat-locking, and ticket booking microservice for the **RegalCinema** vintage singleplex platform. Built with FastAPI and PostgreSQL, coordinating atomic seat locks and wallet payments.
+Seat reservation, temporary seat-locking, and ticket booking microservice for the **RegalCinema** 🎬 vintage singleplex platform. Built with **FastAPI** and **PostgreSQL**, coordinating atomic seat locks and wallet payments.
 
-## Architecture & Responsibilities
+## 🏗️ Architecture & Responsibilities
 
-- Real-time auditorium seat map status (`available`, `locked`, `booked`)
-- 7-minute temporary seat locking (`LOCK_MINUTES = 7`) to prevent double-booking
-- Ticket confirmation with internal debit calls to `wallet-service`
-- Ticket retrieval and booking cancellation with automated wallet refunds
+- 💺 Real-time auditorium seat map status (`available`, `locked`, `booked`)
+- ⏱️ 7-minute temporary seat locking (`LOCK_MINUTES = 7`) to prevent double-booking
+- ✅ Ticket confirmation with internal debit calls to `wallet-service`
+- 🧾 Ticket retrieval and booking cancellation with automated wallet refunds
 
-## API Endpoints
+## 📡 API Endpoints
 
 | Method | Path | Description | Auth |
 | :--- | :--- | :--- | :--- |
@@ -23,7 +23,7 @@ Seat reservation, temporary seat-locking, and ticket booking microservice for th
 | `GET` | `/api/bookings/{booking_id}` | Get booking details by ID | Bearer JWT |
 | `POST` | `/api/bookings/{booking_id}/cancel` | Cancel booking and trigger refund | Bearer JWT |
 
-## Environment Variables
+## ⚙️ Environment Variables
 
 | Variable | Description | Default |
 | :--- | :--- | :--- |
@@ -32,9 +32,9 @@ Seat reservation, temporary seat-locking, and ticket booking microservice for th
 | `WALLET_SERVICE_URL` | Base URL for internal wallet service | `http://wallet-service:8003` |
 | `INTERNAL_SERVICE_KEY` | Shared key for service-to-service calls | `regalcinema-internal-service-secret` |
 
-## Running Locally & with Docker
+## 🚀 Running Locally & with Docker
 
-### Docker
+### 🐳 Docker
 ```bash
 docker build -t regalcinema-booking-service .
 docker run -p 8004:8004 \
@@ -43,7 +43,7 @@ docker run -p 8004:8004 \
   regalcinema-booking-service
 ```
 
-### Local Development
+### 💻 Local Development
 ```bash
 pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8004 --reload
